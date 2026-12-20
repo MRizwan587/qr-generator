@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>QR Code Studio — University of Education</title>
+  <title>QR Code Studio — Rameen Naeem (BSF2104963) | University of Education</title>
   <style>
     :root {
       --bg: #f1f5f9;
@@ -78,6 +78,11 @@
     .ue-logo {
       width: 44px;
       height: 44px;
+      object-fit: contain;
+      border-radius: 10px;
+      background: #ffffff;
+      padding: 2px;
+      border: 1px solid var(--border);
       flex-shrink: 0;
     }
 
@@ -759,8 +764,23 @@
     }
 
     .about-logo {
-      width: 72px;
-      height: 72px;
+      width: 74px;
+      height: 74px;
+      object-fit: contain;
+      border-radius: 14px;
+      background: #ffffff;
+      padding: 4px;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .footer-logo {
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+      border-radius: 10px;
+      background: #ffffff;
+      padding: 3px;
       flex-shrink: 0;
     }
 
@@ -932,24 +952,14 @@
   <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="#generator">
-        <svg class="ue-logo" viewBox="0 0 100 100" aria-label="University of Education Logo">
-          <defs>
-            <linearGradient id="ueGrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#047857"/>
-              <stop offset="100%" stop-color="#1e3a8a"/>
-            </linearGradient>
-          </defs>
-          <!-- Outer Crest Shield -->
-          <path d="M50 5 L88 18 V48 C88 73 70 89 50 96 C30 89 12 73 12 48 V18 Z" fill="url(#ueGrad)" stroke="#eab308" stroke-width="4"/>
-          <!-- Inner Book Shape -->
-          <path d="M27 52 Q38 46 50 54 Q62 46 73 52 V70 Q62 64 50 72 Q38 64 27 70 Z" fill="#ffffff" opacity="0.95"/>
-          <line x1="50" y1="54" x2="50" y2="72" stroke="#1e3a8a" stroke-width="2"/>
-          <!-- UE Monogram -->
-          <text x="50" y="40" text-anchor="middle" fill="#eab308" font-family="Georgia, serif" font-weight="bold" font-size="22">UE</text>
-        </svg>
+        <img
+          class="ue-logo"
+          src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS-ZLro1vh9cdQrwIdSwdNor4hay-R1GT8fPEiLEBrwu4nnSpTnDKKjgfGx&s=10"
+          alt="University of Education Logo"
+        />
         <div>
           <div class="brand-title">QR Code Studio</div>
-          <div class="brand-sub">University of Education</div>
+          <div class="brand-sub">University of Education • Rameen Naeem</div>
         </div>
       </a>
 
@@ -964,7 +974,7 @@
 
   <main>
     <section class="hero" id="generator">
-      <div class="hero-pill">All-in-One QR Code Tool</div>
+      <div class="hero-pill">Cloud Computing Project • Rameen Naeem (BSF2104963)</div>
       <h1>Generate Custom High-Resolution QR Codes</h1>
       <p>Create scannable PNG QR codes for links, Wi-Fi networks, WhatsApp, emails, and phone numbers with custom colors and error correction.</p>
     </section>
@@ -998,7 +1008,7 @@
                   <span>Quick try:</span>
                   <button class="chip" type="button" data-sample="https://ue.edu.pk">UE Website</button>
                   <button class="chip" type="button" data-sample="https://github.com/MRizwan587">GitHub</button>
-                  <button class="chip" type="button" data-sample="Rameen Naeem - BSF2104963">Student Info</button>
+                  <button class="chip" type="button" data-sample="Rameen Naeem | Roll No: BSF2104963 | University of Education">Student Info</button>
                 </div>
               </div>
             </div>
@@ -1206,18 +1216,11 @@
 
       <div class="about-card">
         <div class="about-left">
-          <svg class="about-logo" viewBox="0 0 100 100" aria-label="University of Education Crest">
-            <defs>
-              <linearGradient id="ueGrad2" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#047857"/>
-                <stop offset="100%" stop-color="#1e3a8a"/>
-              </linearGradient>
-            </defs>
-            <path d="M50 5 L88 18 V48 C88 73 70 89 50 96 C30 89 12 73 12 48 V18 Z" fill="url(#ueGrad2)" stroke="#eab308" stroke-width="4"/>
-            <path d="M27 52 Q38 46 50 54 Q62 46 73 52 V70 Q62 64 50 72 Q38 64 27 70 Z" fill="#ffffff" opacity="0.95"/>
-            <line x1="50" y1="54" x2="50" y2="72" stroke="#1e3a8a" stroke-width="2"/>
-            <text x="50" y="40" text-anchor="middle" fill="#eab308" font-family="Georgia, serif" font-weight="bold" font-size="22">UE</text>
-          </svg>
+          <img
+            class="about-logo"
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS-ZLro1vh9cdQrwIdSwdNor4hay-R1GT8fPEiLEBrwu4nnSpTnDKKjgfGx&s=10"
+            alt="University of Education Logo"
+          />
           <div>
             <h3>University of Education</h3>
             <div class="about-motto">"Truth, The Ultimate Virtue"</div>
@@ -1241,10 +1244,11 @@
   <footer class="site-footer">
     <div class="footer-inner">
       <div class="footer-brand">
-        <svg width="34" height="34" viewBox="0 0 100 100" aria-hidden="true">
-          <path d="M50 5 L88 18 V48 C88 73 70 89 50 96 C30 89 12 73 12 48 V18 Z" fill="#047857" stroke="#eab308" stroke-width="4"/>
-          <text x="50" y="57" text-anchor="middle" fill="#eab308" font-family="Georgia, serif" font-weight="bold" font-size="26">UE</text>
-        </svg>
+        <img
+          class="footer-logo"
+          src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS-ZLro1vh9cdQrwIdSwdNor4hay-R1GT8fPEiLEBrwu4nnSpTnDKKjgfGx&s=10"
+          alt="University of Education Logo"
+        />
         <div>
           <h4>QR Code Studio</h4>
           <p>Rameen Naeem • Roll No: BSF2104963 • University of Education</p>
