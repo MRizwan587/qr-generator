@@ -1,15 +1,26 @@
 const QRCode = require("qrcode");
 
+const ALLOWED_EC_LEVELS = new Set(["L", "M", "Q", "H"]);
+
+function parseHexColor(value, fallback) {
+  if (typeof value === "string" && /^#?[0-9a-fA-F]{6}$/.test(value)) {
+    return value.startsWith("#") ? value : `#${value}`;
+  }
+  return fallback;
+}
+
 module.exports = async function handler(req, res) {
   // Only allow GET requests
   if (req.method !== "GET") {
     return res.status(405).json({ error: "Method not allowed. Use GET." });
   }
 
-  // Read query parameters from /api/qr?text=...&size=300&color=%23000000
   const rawText = req.query.text;
   const rawSize = req.query.size;
   const rawColor = req.query.color;
+  const rawBg = req.query.bg;
+  const rawEc = req.query.ec;
+  const rawMargin = req.query.margin;
 
   // 1. Validate text: must not be empty
   if (typeof rawText !== "string" || rawText.trim().length === 0) {
@@ -30,21 +41,31 @@ module.exports = async function handler(req, res) {
   }
   size = Math.min(800, Math.max(100, size));
 
-  // 4. Validate optional hex color (default: #000000)
-  let darkColor = "#000000";
-  if (typeof rawColor === "string" && /^#?[0-9a-fA-F]{6}$/.test(rawColor)) {
-    darkColor = rawColor.startsWith("#") ? rawColor : `#${rawColor}`;
+  // 4. Validate optional foreground & background hex colors
+  const darkColor = parseHexColor(rawColor, "#000000");
+  const lightColor = parseHexColor(rawBg, "#ffffff");
+
+  // 5. Validate optional error correction level (L, M, Q, H)
+  const ecUpper = typeof rawEc === "string" ? rawEc.toUpperCase() : "M";
+  const errorCorrectionLevel = ALLOWED_EC_LEVELS.has(ecUpper) ? ecUpper : "M";
+
+  // 6. Validate optional margin (0 to 8, default 2)
+  let margin = parseInt(rawMargin, 10);
+  if (Number.isNaN(margin)) {
+    margin = 2;
   }
+  margin = Math.min(8, Math.max(0, margin));
 
   try {
-    // Generate QR code as a PNG image buffer in memory (no database or disk needed)
+    // Generate QR code as a PNG image buffer in memory
     const pngBuffer = await QRCode.toBuffer(rawText, {
       type: "png",
       width: size,
-      margin: 2,
+      margin,
+      errorCorrectionLevel,
       color: {
         dark: darkColor,
-        light: "#ffffff",
+        light: lightColor,
       },
     });
 
